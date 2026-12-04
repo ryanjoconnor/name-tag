@@ -7,7 +7,7 @@ Each run lands twenty minutes before a [Front Desk](https://github.com/ryanjocon
 > **Published as a reference, not a package.** Name Tag runs in production against our HubSpot, a Clay workflow and Gmail, so it will not run as-is. The [excerpts](excerpts/) run on their own with nothing installed: `python3 -m unittest discover -s excerpts`.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/ryanjoconnor/name-tag/raw/main/assets/stats-dark.svg">
   <img src="assets/stats-light.svg" alt="8 runs a day, each 20 minutes before Front Desk. 185 contacts handled since 3 October. 68% matched to a person after the name check. 51 employer companies created and linked. 82 tests, run offline." width="100%">
 </picture>
 
@@ -32,7 +32,7 @@ We find out which companies to talk to from the people who sign up: one person r
 The lookup is not the hard part: Clay does that. The hard part is being sure. A lookup service answers with a confidence grade, and a confidence grade is not an identity check. In its first two weeks Name Tag met a "high confidence" answer that named a stranger whose two names were the customer's, swapped; a father and son who share a first name; "Independent" paired with an unrelated organisation's domain; and a cleanup that would have sent one person's course emails to the wrong address. Every one of those is now a rule, almost all of them enforced in code: [the log](docs/rules-from-failures.md).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/outcomes-dark.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/ryanjoconnor/name-tag/raw/main/assets/outcomes-dark.svg">
   <img src="assets/outcomes-light.svg" alt="Where every contact went, 3 October to 4 December 2026. 185 personal addresses sent to Clay. Clay found a profile for 129, no match for 53, and failed on 3, which are retried. Of the 129, 118 profiles were written to empty fields only, 6 were also linked to the person's work record, and 5 were withheld because Clay named someone else." width="100%">
 </picture>
 
@@ -51,7 +51,7 @@ Each run, in order:
 [The full write-up, step by step](docs/how-it-works.md).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/linked-dark.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/ryanjoconnor/name-tag/raw/main/assets/linked-dark.svg">
   <img src="assets/linked-light.svg" alt="Linked, never merged. One person on a personal record and a work record, each keeping its own address, deals and emails, joined by a Same person link. Name Tag refuses to merge them: a merge leaves one send address, moves deals and enrollments, can re-send cohort emails, and cannot be undone." width="100%">
 </picture>
 
