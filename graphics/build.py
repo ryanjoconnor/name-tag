@@ -235,8 +235,7 @@ def linked(theme):
 
 if __name__ == "__main__":
     write(f"{OUT}/hero.svg", hero())
-    for th in ("light", "dark"):
-        write(f"{OUT}/stats-{th}.svg", stats(th))
-        write(f"{OUT}/outcomes-{th}.svg", outcomes(th))
-        write(f"{OUT}/linked-{th}.svg", linked(th))
+    write_themed(f"{OUT}/stats.svg", stats)
+    write_themed(f"{OUT}/outcomes.svg", outcomes)
+    write_themed(f"{OUT}/linked.svg", linked)
     print("wrote", OUT)
