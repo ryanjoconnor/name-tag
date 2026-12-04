@@ -82,3 +82,5 @@ Each run, in order:
 I am not an engineer by training. I designed Name Tag, set every rule in it and reviewed every change, and Claude Code wrote the code under that direction. It started in September 2026 inside a webinar import and became a scheduled job on 3 October. Each rule traces back to a real case: [the dated log](docs/rules-from-failures.md) has all of them.
 
 [The excerpts](excerpts/) are lightly edited copies of the production code: real people are replaced with invented ones and our own domains with example ones. The logic is unchanged.
+
+The graphics on this page are drawn by code as well, so they rebuild when the numbers change: [graphics/](graphics/).
