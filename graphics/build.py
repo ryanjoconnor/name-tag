@@ -64,7 +64,7 @@ def hero():
     b.append(text(x + 44, cy + ch - 27, "PRIMARY EMAIL KEPT", size=12, weight=700, fill=CARD, ls=1.4))
     b.append(text(x + 196, cy + ch - 27, PERSONAL + ", as they wrote in", size=14, weight=500, fill="#5a2a1f") + "</g>")
     return agent_hero(card=CARD, eyebrow_fill=PAPER, label="CONTACTS", name="Name Tag",
-                      subtitle=["Turns a personal email address", "into a professional profile."], numeral="02",
+                      subtitle=["Turns a personal email address", "into a professional profile."],
                       right="\n".join(b), css=css,
                       title="Name Tag: turns a personal email address into a professional profile.",
                       desc="A contact who wrote in from a personal Gmail address, with no company or title, is looked up in Clay; the HubSpot contact then shows an employer, a job title, a work email and a LinkedIn profile, and the personal address stays primary.")
