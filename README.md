@@ -6,17 +6,15 @@ Each run lands twenty minutes before a [Front Desk](https://github.com/ryanjocon
 
 > **Published as a reference, not a package.** Name Tag runs in production against our HubSpot, a Clay workflow and Gmail, so it will not run as-is. The [excerpts](excerpts/) run on their own with nothing installed: `python3 -m unittest discover -s excerpts`.
 
-<img src="assets/stats.svg" alt="8 runs a day, each 20 minutes before Front Desk. 185 contacts handled since 3 October. 68% matched to a person after the name check. 51 employer companies created and linked. 82 tests, run offline." width="100%">
-
 <details>
-<summary><b>The systems, and the rest of the numbers</b></summary>
+<summary><b>The systems, and the details</b></summary>
 
 | | |
 |---|---|
-| **Running since** | 3 October 2026, eight times a day: 478 scheduled runs to 4 December |
+| **Running since** | 3 October 2026, eight times a day |
 | **Systems** | HubSpot (two businesses, each with its own account), a Clay workflow (an email-to-LinkedIn lookup, a profile enrichment, a search fallback and a verified work email), and Gmail for my summary |
 | **Code** | About 2,900 lines of Python on the scheduled path, 5,500 with the tools for manual batches. Standard library only. 82 tests, run offline in under a second |
-| **Live record** | 185 contacts, 56 Clay runs, 124 profiles written, 51 companies created. 6 people found on two records when their profile was written, 5 more found later by the daily re-check |
+| **Live record** | Two in three personal addresses became a professional profile. People found on two records are linked when their profile is written, or later by the daily re-check |
 | **Same engine, run by hand** | About 3,800 more contacts: two webinar registrant lists and a one-time backfill of the CRM |
 | **Cost** | About 3.4 Clay credits per contact, estimated from a credit balance other work shares |
 
@@ -28,7 +26,7 @@ We find out which companies to talk to from the people who sign up: one person r
 
 The lookup is not the hard part: Clay does that. The hard part is being sure. A lookup service answers with a confidence grade, and a confidence grade is not an identity check. In its first two weeks Name Tag met a "high confidence" answer that named a stranger whose two names were the customer's, swapped; a father and son who share a first name; "Independent" paired with an unrelated organisation's domain; and a cleanup that would have sent one person's course emails to the wrong address. Every one of those is now a rule, almost all of them enforced in code: [the log](docs/rules-from-failures.md).
 
-<img src="assets/outcomes.svg" alt="Where every contact went, 3 October to 4 December 2026. 185 personal addresses sent to Clay. Clay found a profile for 129, no match for 53, and failed on 3, which are retried. Of the 129, 118 profiles were written to empty fields only, 6 were also linked to the person's work record, and 5 were withheld because Clay named someone else." width="100%">
+<img src="assets/outcomes.svg" alt="Where every contact went, 3 October to 4 December 2026. Every new personal address is sent to Clay. Clay found a profile for 70% and no match for 29%; a few failed and are retried. 64% became profiles written to empty fields only, 3% were also linked to the person's work record, and 3% were withheld because Clay named someone else. Two in three came out as a professional profile." width="100%">
 
 ## How it works
 

@@ -25,10 +25,10 @@ text{font-family:'Hanken','Helvetica Neue',Arial,sans-serif;}
 <text x="682" y="146" font-size="17" font-weight="600" fill="#f1efea" text-anchor="middle" opacity="0.7">?</text>
 <text x="714" y="146.5" font-size="19" font-weight="500" fill="#f1efea" text-anchor="start" opacity="0.95">jordan.e••••@gmail.com</text>
 <text x="1186" y="146.5" font-size="15" font-weight="500" fill="#f1efea" text-anchor="end" opacity="0.5">no company, no title</text>
-<g class='scan anim'><rect x='652' y='112' width='36' height='56' rx='10' fill='#f1efea' fill-opacity='.22'/></g>
+<g class='scan lit'><rect x='652' y='112' width='36' height='56' rx='10' fill='#f1efea' fill-opacity='.22'/></g>
 <line x1='682' y1='176' x2='682' y2='222' stroke='#f1efea' stroke-opacity='.35' stroke-width='1.6' stroke-dasharray='3 5'/>
 <polygon points='682,230 676,220 688,220' fill='#f1efea' fill-opacity='.55'/>
-<text x="706" y="206" font-size="15" font-weight="500" fill="#f1efea" text-anchor="start" opacity="0.72">Looked up in Clay, 20 minutes before Front Desk replies</text>
+<text x="706" y="206" font-size="15" font-weight="500" fill="#f1efea" text-anchor="start" opacity="0.72">Looked up in Clay, then checked it is the same person</text>
 <rect x='648' y='240' width='560' height='288' rx='18' fill='#f1efea'/>
 <circle cx='688' cy='282' r='18' fill='#161616'/>
 <text x="688" y="288" font-size="13" font-weight="700" fill="#f1efea" text-anchor="middle" letter-spacing="0.6">JE</text>

@@ -36,11 +36,11 @@ def hero():
     b.append(text(x + 34, 146, "?", size=17, weight=600, fill=p, anchor="middle", opacity=.7))
     b.append(text(x + 66, 146.5, PERSONAL, size=19, weight=500, fill=p, opacity=.95))
     b.append(text(x + w - 22, 146.5, "no company, no title", size=15, weight=500, fill=p, opacity=.5, anchor="end"))
-    b.append(f"<g class='scan anim'><rect x='{x+4}' y='112' width='36' height='56' rx='10' fill='{p}' fill-opacity='.22'/></g>")
+    b.append(f"<g class='scan lit'><rect x='{x+4}' y='112' width='36' height='56' rx='10' fill='{p}' fill-opacity='.22'/></g>")
     # the lookup
     b.append(f"<line x1='{x+34}' y1='176' x2='{x+34}' y2='222' stroke='{p}' stroke-opacity='.35' stroke-width='1.6' stroke-dasharray='3 5'/>")
     b.append(f"<polygon points='{x+34},230 {x+28},220 {x+40},220' fill='{p}' fill-opacity='.55'/>")
-    b.append(text(x + 58, 206, "Looked up in Clay, 20 minutes before Front Desk replies", size=15, weight=500, fill=p, opacity=.72))
+    b.append(text(x + 58, 206, "Looked up in Clay, then checked it is the same person", size=15, weight=500, fill=p, opacity=.72))
     # after: the HubSpot contact
     cy, ch = 240, 288
     b.append(f"<rect x='{x}' y='{cy}' width='{w}' height='{ch}' rx='18' fill='{p}'/>")
@@ -71,15 +71,6 @@ def hero():
 
 
 
-def stats(theme):
-    return stat_strip(theme, [
-        ("8", None, ["runs a day, each 20", "minutes before Front Desk"]),
-        ("185", None, ["contacts handled", "since 3 October"]),
-        ("68", "%", ["matched to a person,", "after the name check"]),
-        ("51", None, ["employer companies", "created and linked"]),
-        ("82", None, ["tests, run offline", "in a fraction of a second"]),
-    ], title="Name Tag at a glance",
-        desc="8 runs a day, each 20 minutes before Front Desk. 185 contacts handled since 3 October 2026. 68% matched to a person after the name check. 51 employer companies created and linked. 82 tests, run offline.")
 
 
 def band(x0, y0a, y0b, x1, y1a, y1b):
@@ -89,10 +80,11 @@ def band(x0, y0a, y0b, x1, y1a, y1b):
 
 
 def outcomes(theme):
-    """Where every contact went, from the live ledger's counts (3 Oct to 4 Dec 2026)."""
+    """Where every contact went, drawn to scale from the live ledger (3 Oct to 4 Dec 2026), labelled as shares."""
     t = THEMES[theme]
     W, H = 1200, 740
     S = 1.5                       # pixels per contact
+    pct = lambda n: f"{round(n / total * 100)}%"
     bw = 14                       # node bar width
     x0, x1, x2 = 250, 560, 840
     total, found, nomatch, err = 185, 129, 53, 3
@@ -119,8 +111,8 @@ def outcomes(theme):
            ".flows{animation:reveal 1.6s cubic-bezier(.16,1,.3,1) .2s both}")
     b = []
     b.append(text(64, 64, "WHAT HAPPENED TO EVERY CONTACT", size=15, weight=700, fill=RED, ls=2.4))
-    b.append(f"<text x='62' y='114' font-size='38' font-weight='600' fill='{ink}' letter-spacing='-1'>185 personal addresses in."
-             f"<tspan fill='{t['muted']}'> 124 professional profiles out.</tspan></text>")
+    b.append(f"<text x='62' y='114' font-size='38' font-weight='600' fill='{ink}' letter-spacing='-1'>Personal addresses in."
+             f"<tspan fill='{t['muted']}'> Two in three come out as profiles.</tspan></text>")
     # flows
     fl = ["<g class='flows anim'>"]
     s0 = c0_top
@@ -149,18 +141,18 @@ def outcomes(theme):
         out.append(lines(x, y + 31, rows, size=16.5, lh=22, weight=500, fill=t["muted"], anchor=anchor))
         return "\n".join(out)
     mid0 = (c0_top + c0_bot) / 2
-    b.append(label(x0 - 18, mid0 - 16, "185", ["personal addresses", "sent to Clay"], anchor="end"))
-    b.append(text(x1 + bw, f_top - 18, "129", size=40, weight=600, fill=ink, ls=-1.2, anchor="end"))
-    b.append(text(x1 - 66, f_top - 18, "Clay found a profile", size=16.5, weight=500, fill=t["muted"], anchor="end"))
-    b.append(label(x1 + bw + 18, n_top + 34, "53", ["no match: marked as", "looked, nothing found"]))
-    b.append(text(x1 + bw + 18, e_top + 8, "3 Clay errors, retried later", size=16.5, weight=500, fill=t["muted"]))
-    b.append(label(x2 + bw + 18, w_top + 52, "118", ["profiles written,", "empty fields only"], col=good))
-    b.append(text(x2 + bw + 18, (l_top + l_bot) / 2 + 6, "6 also linked to their work record", size=16.5, weight=500, fill=ink))
-    b.append(text(x2 + bw + 18, (x_top + x_bot) / 2 + 6, "5 withheld: Clay named someone else", size=16.5, weight=500, fill=ink))
+    b.append(label(x0 - 18, mid0 - 16, "100%", ["personal addresses", "sent to Clay"], anchor="end"))
+    b.append(text(x1 + bw, f_top - 18, pct(found), size=40, weight=600, fill=ink, ls=-1.2, anchor="end"))
+    b.append(text(x1 - 86, f_top - 18, "Clay found a profile", size=16.5, weight=500, fill=t["muted"], anchor="end"))
+    b.append(label(x1 + bw + 18, n_top + 34, pct(nomatch), ["no match: marked as", "looked, nothing found"]))
+    b.append(text(x1 + bw + 18, e_top + 8, "A few Clay errors, retried later", size=16.5, weight=500, fill=t["muted"]))
+    b.append(label(x2 + bw + 18, w_top + 52, pct(written), ["profiles written,", "empty fields only"], col=good))
+    b.append(text(x2 + bw + 18, (l_top + l_bot) / 2 + 6, f"{pct(linked)} also linked to their work record", size=16.5, weight=500, fill=ink))
+    b.append(text(x2 + bw + 18, (x_top + x_bot) / 2 + 6, f"{pct(withheld)} withheld: Clay named someone else", size=16.5, weight=500, fill=ink))
     # what the profiles added
     py = 620
     b.append(f"<line x1='64' y1='{py-44}' x2='{W-64}' y2='{py-44}' stroke='{ink}' stroke-opacity='.12'/>")
-    b.append(text(64, py - 12, "WHAT THE 124 PROFILES ADDED", size=13.5, weight=700, fill=t["muted"], ls=2))
+    b.append(text(64, py - 12, "WHAT THE PROFILES ADDED", size=13.5, weight=700, fill=t["muted"], ls=2))
     fills = [("LinkedIn", 124), ("Country", 121), ("Company", 97), ("Job title", 95), ("Work email", 68)]
     cw, gap = 196, 22
     for i, (k, n) in enumerate(fills):
@@ -170,11 +162,11 @@ def outcomes(theme):
         b.append(text(x + cw, py + 30, f"{pct}%", size=17, weight=600, fill=t["muted"], anchor="end"))
         b.append(f"<rect x='{x}' y='{py+44}' width='{cw}' height='8' rx='4' fill='{ink}' fill-opacity='.08'/>")
         b.append(f"<rect x='{x}' y='{py+44}' width='{cw * n / 124:.1f}' height='8' rx='4' fill='{good}' fill-opacity='{.9 if i == 0 else .75}'/>")
-    b.append(text(64, H - 22, "Live record, 3 October to 4 December 2026. Counts only: no contact is shown. Fields are written only where the record was empty.",
+    b.append(text(64, H - 22, "Live record, 3 October to 4 December 2026. No contact is shown. Fields are written only where the record was empty.",
                   size=15, weight=500, fill=t["muted"]))
     return svg(W, H, "\n".join(b), css=css + REDUCED_MOTION,
                title="What happened to every contact Name Tag handled",
-               desc="185 personal addresses were sent to Clay. Clay found a profile for 129, no match for 53, and failed on 3, which are retried. Of the 129, 118 profiles were written to empty fields only, 6 were written and linked to the person's work record, and 5 were withheld because Clay named someone else. Across the 124 profiles: LinkedIn 100%, country 98%, company 78%, job title 77%, work email 55%.")
+               desc="Every new personal address is sent to Clay. Clay found a profile for 70% of them and no match for 29%; a few failed and are retried. 64% became profiles written to empty fields only, 3% were also linked to the person's work record, and 3% were withheld because Clay named someone else: two in three came out as a professional profile. Across those profiles: LinkedIn 100%, country 98%, company 78%, job title 77%, work email 55%.")
 
 
 def linked(theme):
@@ -235,7 +227,6 @@ def linked(theme):
 
 if __name__ == "__main__":
     write(f"{OUT}/hero.svg", hero())
-    write_themed(f"{OUT}/stats.svg", stats)
     write_themed(f"{OUT}/outcomes.svg", outcomes)
     write_themed(f"{OUT}/linked.svg", linked)
     print("wrote", OUT)
