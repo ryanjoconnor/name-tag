@@ -1,6 +1,6 @@
 <img src="assets/hero.svg" width="100%" alt="Name Tag: turns a personal email address into a professional profile. A contact who wrote in from a Gmail address, with no company or title, gets an employer, job title, work email and LinkedIn on their HubSpot record once a name check passes, and the personal address stays primary.">
 
-Name Tag turns contact records in the CRM into professional digital twins when that contacts is created with a personal email address (@gmail.com et al). The twin is automatically associated with the original record while remaining distinct so we can market to the email the customer used, while still being able to leverage the professional profile for ICP analysis. Doing this gives a complete picture of the accounts we should be targeting. 
+Name Tag turns contact records in the CRM into professional digital twins when that contacts is created with a personal email address (@gmail.com et al). The twin is automatically associated with the original record while remaining distinct so we can market to the email the customer gave us permission to use, while still being able to leverage the professional profile for ICP analysis. Doing this gives a complete picture of the accounts we should be targeting. 
 
 In doing this we discovered that executives from larger companies, including the Fortune 500, were more than 2x as likely to use their personal email than their work email. While we will continue to send marketing comms to their email of choice, we now know which accounts we can target to get larger enterprise deals going. 
 
