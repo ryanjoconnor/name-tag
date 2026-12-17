@@ -1,8 +1,15 @@
 <img src="assets/hero.svg" width="100%" alt="Name Tag: turns a personal email address into a professional profile. A contact who wrote in from a Gmail address, with no company or title, gets an employer, job title, work email and LinkedIn on their HubSpot record once a name check passes, and the personal address stays primary.">
 
-Name Tag turns a personal email address into a professional profile. Our sales motion starts with signups: one person registers, then a colleague, and once enough people from one company show up, we go to whoever can buy for the whole team. That only works if we can see the company. Someone who signs up with a work address brings it with them. Someone who signs up with Gmail shows up as a name and an inbox, and HubSpot has no idea where they work.
+Name Tag turns contact records in the CRM into professional digital twins when that contacts is created with a personal email address (@gmail.com et al). The twin is automatically associated with the original record while remaining distinct so we can market to the email the customer used, while still being able to leverage the professional profile for ICP analysis. Doing this gives a complete picture of the accounts we should be targeting. 
 
-So eight times a day, Name Tag sends those new contacts to Clay, checks that the answer really is the same person, and fills in their employer, job title, work email and LinkedIn on the HubSpot record. It runs 20 minutes before each [Front Desk](https://github.com/ryanjoconnor/front-desk) run, so by the time a reply is drafted, Front Desk knows who it's writing to.
+In doing this we discovered that executives from larger companies, including the Fortune 500, were more than 2x as likely to use their personal email than their work email. While we will continue to send marketing comms to their email of choice, we now know which accounts we can target to get larger enterprise deals going. 
+
+## How it works
+
+Eight times a day, Name Tag scans all inbound channels (forms, support and sales email addresses, my inbox etc) and sends those new contacts to Clay. Name Tag checks that the answer really is the same person, and fills in their employer, job title, work email and LinkedIn on the HubSpot record. 
+
+## How it coordinates with my Front Desk agent
+Name Tag runs 20 minutes before each [Front Desk](https://github.com/ryanjoconnor/front-desk) run, so by the time a reply is drafted, Front Desk knows who it's writing to.
 
 <img src="assets/outcomes.svg" alt="Where every contact went, 3 October to 4 December 2026. Every new personal address is sent to Clay. Clay found a profile for 70% and no match for 29%; a few failed and are retried. 64% became profiles written to empty fields only, 3% were also linked to the person's work record, and 3% were withheld because Clay named someone else. Two in three came out as a professional profile." width="100%">
 
