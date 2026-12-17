@@ -15,9 +15,9 @@ Name Tag runs 20 minutes before each [Front Desk](https://github.com/ryanjoconno
 
 <br>
 
-## Never trust a confidence score
+## Verifying accuracy
 
-Clay does the lookup. The hard part is being sure it found the right person, because a "high confidence" answer isn't an identity check. In its first two weeks, Name Tag ran into a stranger with the customer's two names swapped, a father and son with the same first name, and "Independent" paired with some other organization's website. Every miss like that became a rule ([the log](docs/rules-from-failures.md)), and here's how it handles the usual traps:
+Clay does a great job looking up most profiles, but it still needs to be checked for accuracy. In its first two weeks, Name Tag ran into a stranger with the customer's two names swapped, a father and son with the same first name, and "Independent" paired with some other organization's website. Every miss like that became a rule ([the log](docs/rules-from-failures.md)), and here's how it handles the usual traps:
 
 | The trap | How Name Tag handles it |
 |---|---|
@@ -29,9 +29,9 @@ Clay does the lookup. The hard part is being sure it found the right person, bec
 
 <br>
 
-## Link records, never merge them
+## Link records existing records - never merge them
 
-When the work address Clay finds already belongs to another record, Name Tag links the two as "Same person" and leaves both alone. A merge leaves one send address, moves deals and enrollments, can re-send course emails, and can't be undone, so merges are refused in code.
+When the work address Clay finds already belongs to another record, Name Tag links the two through an association label (cleverly called "Same person") and leaves both records distinct. This is because a merge leaves one send address, moves deals and customer enrollments, and can re-send course emails which makes us look sloppy.
 
 <img src="assets/linked.svg" alt="Linked, never merged. One person on a personal record and a work record, each keeping its own address, deals and emails, joined by a Same person link. Name Tag refuses to merge them: a merge leaves one send address, moves deals and enrollments, can re-send cohort emails, and cannot be undone." width="100%">
 
@@ -41,6 +41,6 @@ When the work address Clay finds already belongs to another record, Name Tag lin
 
 ## The bottom line
 
-A lookup tool will always give you an answer. Name Tag makes sure it's the right one before it lands in the CRM, because a wrong employer on a record is worse than a blank one.
+Name Tag is more than a lookup tool - it verifies the output before it lands in the CRM, because a wrong employer on a record is worse than a blank one.
 
 The [excerpts](excerpts/) are lightly edited copies of the production code and run on their own: `python3 -m unittest discover -s excerpts`. Name Tag itself runs against our HubSpot, Clay and Gmail, so it won't run as-is.
