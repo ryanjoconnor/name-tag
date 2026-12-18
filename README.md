@@ -2,7 +2,7 @@
 
 Selling to individuals is a great way into team and enterprise deals, right up until half of them sign up with Gmail. A personal email has no company attached, so the accounts you should be chasing never show up in the CRM.
 
-Name Tag finds the professional behind every personal email by scanning every inbound channel that we have (forms, sales@, my work email, etc), runs them through clay, then adds them to HubSpot as a linked twin, so we only market to the address they gave us, while giving us the ability to see where they work which is vital for ICP analysis and account prioritization.  
+Name Tag finds the professional behind every personal email by scanning every inbound channel that we have (forms, sales@, my work email, etc), runs them through Clay, then adds them to HubSpot as a linked twin. The twin serves two goals: it ensures we only market to the address they gave us, while giving us the professional record in a format makes ICP analysis and account prioritization possible.
 
 ## Why this matters
 
