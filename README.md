@@ -1,8 +1,8 @@
 <img src="assets/hero.svg" width="100%" alt="Name Tag: turns a personal email address into a professional profile. A contact who wrote in from a Gmail address, with no company or title, gets an employer, job title, work email and LinkedIn on their HubSpot record once a name check passes, and the personal address stays primary.">
 
-A lot of B2B SaaS products have an individual offering as a tactic to grow an account into team or enterprise products. The problem is most don't gate this process to work-only email addresses which effectively negates the ability to undso if you're using this as a tactic to grow accounts into team- and enterprise-level deals, you've shot yourself in the foot.
+Selling to individuals is a great way into team and enterprise deals, right up until half of them sign up with Gmail. A personal email has no company attached, so the accounts you should be chasing never show up in the CRM.
 
-Name Tag turns a CRM record created by a personal email address into a digital professional twin. The twin is automatically associated with the original record while remaining distinct so we can market to the email the customer gave us permission to use, while still being able to leverage the professional profile for ICP analysis. 
+Name Tag finds the professional behind every personal email by scanning every inbound channel that we have (forms, sales@, my work email, etc), runs them through clay, then adds them to HubSpot as a linked twin, so we only market to the address they gave us, while giving us the ability to see where they work which is vital for ICP analysis and account prioritization.  
 
 ## Why this matters
 
